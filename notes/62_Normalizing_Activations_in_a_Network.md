@@ -21,7 +21,7 @@ z_{\text{norm}}^{(i)} &= \frac{z^{(i)} - \mu}{\sqrt{\sigma^2 + \varepsilon}} \\
 \end{aligned}
 ```
 
-Use $\tilde{z}^{[l](i)}$ in place of $z^{[l](i)}$ for subsequent computations in the network.
+Use $\tilde{z}^{\[l](i)}$ in place of $z^{\[l](i)}$ for subsequent computations in the network.
 
 ---
 
