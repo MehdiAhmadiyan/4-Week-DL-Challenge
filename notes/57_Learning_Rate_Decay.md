@@ -16,10 +16,10 @@ With mini-batch gradient descent (e.g., batch size $64$ or $128$), updates remai
 A common schedule indexed by `epoch_num` (one pass through the dataset) is:
 
 ```math
-\alpha = \frac{1}{1 + \text{decay\_rate} \times \text{epoch\_num}} \, \alpha_0
+\alpha = \frac{1}{1 + \mathrm{decay} \cdot \mathrm{epoch}} \, \alpha_0
 ```
 
-With $\alpha_0 = 0.2$ and $\text{decay\_rate} = 1$:
+With $\alpha_0 = 0.2$ and `decay_rate = 1`:
 
 | Epoch | $\alpha$ |
 | :--- | :--- |
@@ -32,8 +32,8 @@ With $\alpha_0 = 0.2$ and $\text{decay\_rate} = 1$:
 
 ## 3. Alternative Schedules and Practical Notes
 
-* **Exponential decay:** $\alpha = 0.95^{\text{epoch\_num}} \cdot \alpha_0$
-* **Inverse square-root decay:** $\alpha = \frac{k}{\sqrt{\text{epoch\_num}}} \cdot \alpha_0$ or $\alpha = \frac{k}{\sqrt{t}} \cdot \alpha_0$ (where $t$ is the mini-batch index)
+* **Exponential decay:** $\alpha = 0.95^{\mathrm{epoch}} \cdot \alpha_0$
+* **Inverse square-root decay:** $\alpha = \frac{k}{\sqrt{\mathrm{epoch}}} \cdot \alpha_0$ or $\alpha = \frac{k}{\sqrt{t}} \cdot \alpha_0$ (where $t$ is the mini-batch index)
 * **Discrete staircase:** Step $\alpha$ down in fixed intervals (e.g., halving every few epochs)
 * **Manual decay:** Adjusting $\alpha$ by hand while monitoring long-running training jobs (practical only for a few runs)
 
